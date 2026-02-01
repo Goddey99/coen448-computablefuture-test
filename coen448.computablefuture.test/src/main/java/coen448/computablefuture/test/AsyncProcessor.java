@@ -11,7 +11,8 @@ public class AsyncProcessor {
             .collect(Collectors.toList());
         return CompletableFuture.allOf(futures.toArray(new CompletableFuture[0]))
             .thenApply(v -> futures.stream()
-                .map(CompletableFuture::join)
+                .map(f -> f.getNow(""))
+
                 .collect(Collectors.joining(" ")));
     }
 }
